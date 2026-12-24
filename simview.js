@@ -12,7 +12,7 @@
 
   function defaults(plan) {
     var pick = function (v, d) { return U.isNum(v) ? v : d; };
-    return { age: pick(plan.age, 40), endAge: 90, monthlySavings: pick(plan.monthlySavings, 0), rBefore: 3, rDuring: 2,
+    return { age: pick(plan.age, 40), endAge: pick(plan.endAge, 90), monthlySavings: pick(plan.monthlySavings, 0), rBefore: 3, rDuring: 2,
       inflation: 2.5, buffer: 100000, keepWorking: true, rentCost: 10, target: pick(plan.targetMonthly, 12000) };
   }
 
