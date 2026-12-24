@@ -37,7 +37,7 @@
   try { state.cash = localStorage.getItem('portfel.cash') !== '0'; } catch (e) { /* file:// bez pamięci */ }
 
   /* ---------- dane ---------- */
-  var all, snaps, notes = [], props = [], demo = false;
+  var all, snaps, notes = [], props = [], plan = {}, demo = false;
   function normalize(data) {
     return data.snapshots.map(function (s) {
       return { date: s.date, pension: s.pension, positions: s.positions.map(function (p) {
@@ -483,6 +483,11 @@
     return c;
   }
 
+  function simulation() {
+    var snap = all.filter(function (s) { return s.pension; }).pop();
+    return window.PortfelSimView.section({ positions: all[all.length - 1].positions, properties: props, pension: snap && snap.pension, plan: plan, responsive: responsive });
+  }
+
   /* ---------- ryzyka ---------- */
   function risks() {
     if (!notes.length) return null;
@@ -643,11 +648,11 @@
     U.hideTip();
     var ch = changes(), grid, sections = [['przeglad', 'Przegląd']];
     if (!latest().length) {
-      grid = [el('section', { class: 'card span12' }, el('p', null, state.cash ? 'Ostatni odczyt nie zawiera pozycji.' : 'Poza oszczędnościami i gotówką nie ma innych pozycji.')), E.section(props), pension(), risks()];
+      grid = [el('section', { class: 'card span12' }, el('p', null, state.cash ? 'Ostatni odczyt nie zawiera pozycji.' : 'Poza oszczędnościami i gotówką nie ma innych pozycji.')), E.section(props), pension(), simulation(), risks()];
     } else {
-      grid = [structure(), concentration(), history(), map(), results(), stress(), movers(ch), E.section(props), pension(), risks(), maturities(), positions(ch)];
+      grid = [structure(), concentration(), history(), map(), results(), stress(), movers(ch), E.section(props), pension(), simulation(), risks(), maturities(), positions(ch)];
     }
-    var names = { struktura: 'Struktura', historia: 'Historia', mapa: 'Mapa', wyniki: 'Wyniki', scenariusz: 'Scenariusz', nieruchomosci: 'Nieruchomości', emerytura: 'Emerytura', ryzyka: 'Ryzyka', obligacje: 'Obligacje', pozycje: 'Pozycje' };
+    var names = { struktura: 'Struktura', historia: 'Historia', mapa: 'Mapa', wyniki: 'Wyniki', scenariusz: 'Scenariusz', nieruchomosci: 'Nieruchomości', emerytura: 'Emerytura', symulacja: 'Symulacja emerytury', ryzyka: 'Ryzyka', obligacje: 'Obligacje', pozycje: 'Pozycje' };
     grid.forEach(function (n) { if (n && names[n.id]) sections.push([n.id, names[n.id]]); });
     var frag = document.createDocumentFragment();
     add(frag, [nav(sections), el('main', { class: first ? 'intro' : '' }, banners(), hero(), latest().length > 0 && tiles(), el('div', { class: 'grid' }, grid),
@@ -675,6 +680,7 @@
     all = normalize(data);
     notes = Array.isArray(data.notes) ? data.notes.filter(function (n) { return n && (n.title || n.text); }) : [];
     props = Array.isArray(data.properties) ? data.properties : [];
+    plan = data.plan && typeof data.plan === 'object' ? data.plan : {};
     applyFilter();
     render();
   }

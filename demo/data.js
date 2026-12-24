@@ -261,6 +261,7 @@ window.PORTFEL_DATA = {
       {"id":"d-b3","source":"pko","account":"IKE Obligacje","wrapper":"IKE","category":"obligacje","name":"Demo obligacje 10-letnie","value":10370.18,"profit":1020.18,"assetClass":"obligacje","region":"polska","currency":"PLN","maturity":"2035-09-01"}
     ], pension: {"source":"ZUS","asOfYear":2025,"account":100000,"subaccount":20000,"total":120000,"retirementAge":65,"forecastKeepWorking":4000,"forecastStopNow":1500,"ofe":9000} }
   ],
+  plan: {"age":38,"monthlySavings":1500,"targetMonthly":12000},
   properties: [
     {"id":"d-n1","name":"Demo mieszkanie, os. Zmyślone","kind":"mieszkanie","area":40,"built":2005,"pricePerM2Low":9000,"pricePerM2High":11000,"value":400000,"asOf":"2026-12-01","source":"zmyślone dane demonstracyjne","loan":0,"rentMonthly":1800},
     {"id":"d-n2","name":"Demo mieszkanie, ul. Przykładowa","kind":"mieszkanie","area":55,"built":2022,"pricePerM2Low":11000,"pricePerM2High":13000,"value":660000,"asOf":"2026-12-01","source":"zmyślone dane demonstracyjne","loan":150000,"rentMonthly":2800,"managementFee":0.08},

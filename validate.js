@@ -71,6 +71,12 @@
         else if (LEVELS.indexOf(n.level) < 0) warnings.push('Uwaga ' + (i + 1) + ': nieznany poziom (pokazana jako informacja).');
       });
     }
+    if (data.plan !== undefined) {
+      if (!data.plan || typeof data.plan !== 'object') errors.push('plan musi być obiektem.');
+      else ['age', 'monthlySavings', 'targetMonthly'].forEach(function (k) {
+        if (data.plan[k] !== undefined && !(isNum(data.plan[k]) && data.plan[k] >= 0)) errors.push('plan.' + k + ' musi być liczbą nieujemną.');
+      });
+    }
     if (data.properties !== undefined) {
       if (!Array.isArray(data.properties)) errors.push('properties musi być listą.');
       else data.properties.forEach(function (p, i) {

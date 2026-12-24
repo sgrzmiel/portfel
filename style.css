@@ -341,3 +341,42 @@ footer { font-size: 12px; color: var(--ink2); text-align: center; margin-top: 32
 }
 @media (max-width: 380px) { .kpis { grid-template-columns: minmax(0,1fr); } .hero-value { font-size: 40px; } .wealth-total b { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* symulacja emerytury */
+.sim-grid { display: grid; grid-template-columns: 300px minmax(0,1fr); grid-template-areas: "controls head" "controls rest"; grid-template-rows: auto 1fr; gap: 20px 32px; }
+.sim-grid > :nth-child(1) { grid-area: head; } .sim-grid > :nth-child(3) { grid-area: rest; min-width: 0; }
+.sim-controls { grid-area: controls; align-self: start; background: var(--fill); border-radius: 18px; padding: 16px; min-width: 0; }
+.sim-controls .slider:first-child { margin-top: 0; }
+.sim-controls .switch { white-space: normal; margin: 12px 0 0; }
+.sim-controls .seg { margin-top: 8px; }
+.sim-controls .btn { margin-top: 14px; }
+.sim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; }
+.sim-label { font-size: 13px; color: var(--ink2); }
+.sim-value { font-size: clamp(40px, 6vw, 68px); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+.sim-value small { display: inline; font-size: 17px; letter-spacing: 0; }
+.verdict { border-radius: 18px; padding: 12px 18px; background: var(--fill); }
+.verdict > span { font-size: 12px; font-weight: 600; }
+.verdict b { display: block; font-size: 24px; letter-spacing: -.02em; }
+.verdict.ok > span, .verdict.ok b { color: var(--up); }
+.verdict.short > span, .verdict.short b { color: var(--down); }
+.income { margin-bottom: 16px; }
+.income-bar { position: relative; display: flex; gap: 2px; height: 30px; border-radius: 8px; background: var(--fill); margin: 6px 0 10px; }
+.income-bar i { display: block; height: 100%; border-radius: 6px; }
+.income-bar u, .scen-bar u { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--ink); }
+.need { border: 1px solid var(--hair); border-left: 4px solid var(--s4); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; }
+.sim-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.sim-figures .figure b { font-size: 21px; }
+.sim-sub { margin: 24px 0 10px; }
+.scen li { display: grid; grid-template-columns: minmax(0, 240px) minmax(60px,1fr) 120px; gap: 14px; align-items: center; padding: 9px 10px; border-radius: 12px; }
+.scen li.base { background: var(--fill); }
+.scen b { text-align: right; white-space: nowrap; }
+.scen-bar { position: relative; height: 14px; border-radius: 4px; background: var(--fill); }
+.scen-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.assume { margin-top: 24px; border-top: 1px solid var(--hair); padding-top: 16px; }
+.assume ul { list-style: disc; padding-left: 18px; font-size: 12px; color: var(--ink2); margin-top: 8px; }
+.assume li { margin-bottom: 4px; }
+@media (max-width: 860px) {
+  .sim-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "controls" "rest"; grid-template-rows: none; }
+  .scen li { grid-template-columns: minmax(0,1fr) auto; gap: 6px 10px; }
+  .scen-bar { grid-column: 1 / -1; grid-row: 2; }
+}

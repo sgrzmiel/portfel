@@ -51,6 +51,7 @@ window.PORTFEL_DATA = {
     rentMonthly: 0,                    // PLN brutto; brak = nie jest wynajmowana
     managementFee: 0.1                 // ułamek czynszu za zarządzanie
   }],
+  plan: { age: 0, monthlySavings: 0, targetMonthly: 0 },   // opcjonalnie: domyślne wartości symulacji
   notes: [{ level: "wysokie" | "srednie" | "info", title: "…", text: "…" }]   // opcjonalnie: ryzyka i do rozważenia
 };
 ```
@@ -71,6 +72,13 @@ window.PORTFEL_DATA = {
 - „Majątek łącznie” = wszystkie finanse (z gotówką) + nieruchomości − znane kredyty. Wartość portfela i jej podziały pozostają czysto finansowe.
 - Zysk procentowy opisany słownie („o X% więcej, niż wpłacono”), bo „do kosztu” było niezrozumiałe.
 - Właściciel: raport ma być bogaty i dopracowany, nie „ubogi”.
+
+## Symulacja emerytury (`sim.js`, test: `node tools/test-sim.js`)
+- Cały majątek, nieruchomości nie są sprzedawane (dają tylko czynsz). Kwoty w dzisiejszych pieniądzach, po podatkach (uproszczonych).
+- Kapitał: finanse bez OFE i bez poduszki gotówkowej. IKE/IKZE/PPK rosną o stopę realną, reszta o stopę po 19% podatku od nominalnego zysku; IKZE −10% na starcie emerytury.
+- OFE to osobny składnik: wartość × (1+r)^lata / 220 miesięcy × 0,79. Wniosek ze stron ZUS (nie zapis wprost): prognoza z konta i subkonta nie obejmuje salda OFE. Zostaje także przy wariancie „przestaję pracować”.
+- ZUS netto = g − 9% − max(0, 12%·g − 300). Najem netto = po zarządzaniu − 8,5% czynszu brutto, potem koszty i pustostany.
+- Ustawienia suwaków zapamiętuje przeglądarka.
 
 ## Otwarte pytania
 - Gdzie na dysku trzymać oba repozytoria na stałe.
