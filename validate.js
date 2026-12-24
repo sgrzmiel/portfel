@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var SOURCES = ['mbank', 'xtb', 'pko', 'nn'];
-  var WRAPPERS = ['zwykle', 'IKE', 'IKZE', 'PPK'];
+  var WRAPPERS = ['zwykle', 'IKE', 'IKZE', 'PPK', 'OFE'];
   var CATEGORIES = ['fundusze', 'akcje', 'etf', 'obligacje', 'oszczednosci', 'gotowka', 'inne'];
 
   function isDate(s) {

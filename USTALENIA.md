@@ -21,7 +21,7 @@ window.PORTFEL_DATA = {
       id: "stabilny-identyfikator",
       source: "mbank" | "xtb" | "pko" | "nn",
       account: "nazwa konta/opakowania", // np. IKE eMakler, XTB EUR
-      wrapper: "zwykle" | "IKE" | "IKZE" | "PPK",
+      wrapper: "zwykle" | "IKE" | "IKZE" | "PPK" | "OFE",
       category: "fundusze" | "akcje" | "etf" | "obligacje" | "oszczednosci" | "gotowka" | "inne",
       name: "…",
       value: 0,                        // zawsze PLN
@@ -52,7 +52,7 @@ window.PORTFEL_DATA = {
 
 ## Decyzje z 2026-12-24 (cd.)
 - Źródła dodatkowe: ZUS (eZUS: stan konta, subkonta i prognoza) oraz Nationale-Nederlanden (PPK, OFE).
-- PPK wliczane do portfela. OFE i ZUS tylko w sekcji Emerytura (`pension.ofe` = stan OFE), poza sumą.
+- PPK i OFE wliczane do portfela (decyzja właściciela co do OFE: 2026-12-24). ZUS tylko w sekcji Emerytura, poza sumą. `pension.ofe` powtarza stan OFE informacyjnie. OFE liczone jako akcje polskie (przybliżenie), zysk nieznany.
 - Właściciel chce podziału aktywów, ryzyk i sugestii do rozważenia (obserwacje, nie porada inwestycyjna).
 - Migawki źródłowe w `portfel-dane/snapshots/`, `make_data.py` składa `data.js`.
 

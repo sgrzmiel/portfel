@@ -7,7 +7,7 @@
   var STALE_DAYS = 14;
   var CAT = { fundusze: 'Fundusze', akcje: 'Akcje', etf: 'ETF', obligacje: 'Obligacje', oszczednosci: 'Oszczędności', gotowka: 'Gotówka', inne: 'Inne' };
   var SRC = { mbank: 'mBank', xtb: 'XTB', pko: 'Obligacje skarbowe (PKO)', nn: 'Nationale-Nederlanden' };
-  var WRAP = { zwykle: 'Zwykłe', IKE: 'IKE', IKZE: 'IKZE', PPK: 'PPK' };
+  var WRAP = { zwykle: 'Zwykłe', IKE: 'IKE', IKZE: 'IKZE', PPK: 'PPK', OFE: 'OFE' };
   var CASHLIKE = ['oszczednosci', 'gotowka'];
   var ASSET = { akcje: 'Akcje', obligacje: 'Obligacje', gotowka: 'Gotówka', inne: 'Inne' };
   var REGION = { swiat: 'Świat', usa: 'USA', europa: 'Europa', em: 'Rynki wschodzące', polska: 'Polska', mieszane: 'Mieszane' };
@@ -382,7 +382,7 @@
     var p = snap.pension, ok = function (v) { return typeof v === 'number' && isFinite(v); };
     var money = function (v) { return ok(v) ? zl(v) : 'brak danych'; };
     var wrapped = all[all.length - 1].positions.filter(function (x) { return x.wrapper === 'IKE' || x.wrapper === 'IKZE'; });
-    var c = card('Emerytura', el('span', { class: 'small muted' }, 'poza wartością portfela'));
+    var c = card('Emerytura', el('span', { class: 'small muted' }, 'ZUS poza wartością portfela'));
     add(c, [
       el('p', { class: 'muted' }, 'Prognoza ZUS (konto i subkonto): hipotetyczna emerytura miesięczna brutto' + (ok(p.retirementAge) ? ' w wieku ' + p.retirementAge + ' lat' : '')),
       el('div', { class: 'forecasts' },
@@ -392,7 +392,7 @@
         stat('Kapitał w ZUS łącznie', money(p.total)),
         stat('Konto', money(p.account)),
         stat('Subkonto', money(p.subaccount)),
-        ok(p.ofe) && stat('OFE', zl(p.ofe), 'poza sumą portfela'),
+        ok(p.ofe) && stat('OFE', zl(p.ofe), 'już wliczone w portfel'),
         wrapped.length && stat('Własne IKE + IKZE', zl(sum(wrapped)), 'już wliczone w portfel')),
       el('p', { class: 'note' }, 'Źródło: ' + (p.source || 'ZUS') + (p.asOfYear ? ', stan za ' + p.asOfYear + ' rok' : '') + '. To prognoza, nie gwarancja; kwoty przed podatkiem i składką zdrowotną.')
     ]);
