@@ -169,7 +169,7 @@
       add(controls, [
         slider('Twój wiek', 'age', 18, 80, 1, lata),
         slider('Cel: wydatki miesięczne', 'target', 2000, 40000, 500, zl),
-        slider('Nowe oszczędności co miesiąc', 'monthlySavings', 0, 20000, 250, zl),
+        slider('Nowe oszczędności co miesiąc', 'monthlySavings', 0, 50000, 500, zl),
         el('div', { class: 'slider' }, el('span', { class: 'rank-top' }, el('span', null, 'Realny zysk przed emeryturą')),
           U.seg('Zysk przed emeryturą', [[1, '1%'], [3, '3%'], [5, '5%']], cur.rBefore, function (v) {
             set('rBefore', v); paintControls();
