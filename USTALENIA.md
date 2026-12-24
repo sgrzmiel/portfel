@@ -80,6 +80,12 @@ window.PORTFEL_DATA = {
 - ZUS netto = g − 9% − max(0, 12%·g − 300). Najem netto = po zarządzaniu − 8,5% czynszu brutto, potem koszty i pustostany.
 - Ustawienia suwaków zapamiętuje przeglądarka.
 
-## Otwarte pytania
-- Gdzie na dysku trzymać oba repozytoria na stałe.
-- Czy konta oszczędnościowe wliczać do wartości portfela.
+## Decyzje o przechowywaniu i liczeniu
+- Oba repo leżą na dysku w `Dokumenty/Inwestycje/` obok siebie.
+- Oszczędności i gotówka domyślnie wliczane do portfela (przełącznik na stronie).
+- Horyzont wypłat, wiek, dopłaty i cel są w prywatnym `plan.json`.
+- Kwoty, adresy, data urodzenia i stan rzeczy do załatwienia: tylko w prywatnym repo (`STAN.md`).
+
+## Sprawdzone i niesprawdzone
+- Sprawdzone w Chromium (także bez interfejsu): dane, układ, testy `tools/check.js` i `tools/test-sim.js`.
+- Niesprawdzone: Safari, Firefox, prawdziwy telefon, obsługa samą klawiaturą.
