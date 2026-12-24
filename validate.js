@@ -71,6 +71,21 @@
         else if (LEVELS.indexOf(n.level) < 0) warnings.push('Uwaga ' + (i + 1) + ': nieznany poziom (pokazana jako informacja).');
       });
     }
+    if (data.properties !== undefined) {
+      if (!Array.isArray(data.properties)) errors.push('properties musi być listą.');
+      else data.properties.forEach(function (p, i) {
+        var w = 'Nieruchomość ' + (i + 1);
+        if (!p || typeof p !== 'object') { errors.push(w + ': nie jest obiektem.'); return; }
+        if (typeof p.name !== 'string' || !p.name) errors.push(w + ': brak nazwy.');
+        if (!isNum(p.value)) errors.push(w + ': value musi być liczbą.');
+        ['area', 'built', 'pricePerM2Low', 'pricePerM2High', 'loan', 'rentMonthly', 'managementFee'].forEach(function (k) {
+          if (p[k] !== undefined && !isNum(p[k])) errors.push(w + ': ' + k + ' musi być liczbą albo pominięte.');
+        });
+        if (isNum(p.managementFee) && (p.managementFee < 0 || p.managementFee >= 1)) errors.push(w + ': managementFee to ułamek, np. 0.1.');
+        if (p.kind !== 'mieszkanie' && p.kind !== 'dom') warnings.push(w + ': nieznany rodzaj.');
+        if (p.asOf !== undefined && !isDate(p.asOf)) errors.push(w + ': zła data asOf.');
+      });
+    }
     return { errors: errors, warnings: warnings };
   }
 

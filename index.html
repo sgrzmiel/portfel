@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="app"></main>
+<div id="app"></div>
 <noscript><p>Ta strona wymaga włączonego JavaScriptu.</p></noscript>
 
 <script>
@@ -20,6 +20,9 @@
 <!-- Najpierw dane prywatne; przykładowe ładują się tylko, gdy tego pliku nie ma. -->
 <script src="../portfel-dane/data.js" onload="window.__real = true" onerror="window.__real = false"></script>
 <script src="validate.js"></script>
+<script src="ui.js"></script>
+<script src="charts.js"></script>
+<script src="estate.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

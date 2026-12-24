@@ -41,6 +41,16 @@ window.PORTFEL_DATA = {
       forecastKeepWorking: 0, forecastStopNow: 0   // prognozowana emerytura miesięczna brutto, PLN
     }
   }],
+  properties: [{                       // opcjonalnie: nieruchomości (poza wartością portfela)
+    id: "…", name: "…", kind: "mieszkanie" | "dom",
+    area: 0, built: 0,                 // m², rok budowy
+    pricePerM2Low: 0, pricePerM2High: 0,   // widełki PLN/m²
+    value: 0,                          // PLN, środek szacunku
+    asOf: "RRRR-MM-DD", source: "…",
+    loan: 0,                           // PLN do spłaty; 0 = bez kredytu, brak = nieznany
+    rentMonthly: 0,                    // PLN brutto; brak = nie jest wynajmowana
+    managementFee: 0.1                 // ułamek czynszu za zarządzanie
+  }],
   notes: [{ level: "wysokie" | "srednie" | "info", title: "…", text: "…" }]   // opcjonalnie: ryzyka i do rozważenia
 };
 ```
@@ -55,6 +65,12 @@ window.PORTFEL_DATA = {
 - PPK i OFE wliczane do portfela (decyzja właściciela co do OFE: 2026-12-24). ZUS tylko w sekcji Emerytura, poza sumą. `pension.ofe` powtarza stan OFE informacyjnie. OFE liczone jako akcje polskie (przybliżenie), zysk nieznany.
 - Właściciel chce podziału aktywów, ryzyk i sugestii do rozważenia (obserwacje, nie porada inwestycyjna).
 - Migawki źródłowe w `portfel-dane/snapshots/`, `make_data.py` składa `data.js`.
+
+## Nieruchomości i wygląd (2026-12-24)
+- Sekcja „Nieruchomości”: szacunek wartości z widełkami, kredyt, najem, rentowność po zarządzaniu, przed podatkiem dochodowym.
+- „Majątek łącznie” = wszystkie finanse (z gotówką) + nieruchomości − znane kredyty. Wartość portfela i jej podziały pozostają czysto finansowe.
+- Zysk procentowy opisany słownie („o X% więcej, niż wpłacono”), bo „do kosztu” było niezrozumiałe.
+- Właściciel: raport ma być bogaty i dopracowany, nie „ubogi”.
 
 ## Otwarte pytania
 - Gdzie na dysku trzymać oba repozytoria na stałe.
