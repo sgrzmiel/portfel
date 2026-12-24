@@ -19,20 +19,42 @@ window.PORTFEL_DATA = {
     fx: { EUR: 0, USD: 0 },           // kurs do PLN
     positions: [{
       id: "stabilny-identyfikator",
-      source: "mbank" | "xtb" | "pko",
+      source: "mbank" | "xtb" | "pko" | "nn",
       account: "nazwa konta/opakowania", // np. IKE eMakler, XTB EUR
-      wrapper: "zwykle" | "IKE" | "IKZE",
+      wrapper: "zwykle" | "IKE" | "IKZE" | "PPK",
       category: "fundusze" | "akcje" | "etf" | "obligacje" | "oszczednosci" | "gotowka" | "inne",
       name: "…",
       value: 0,                        // zawsze PLN
       profit: 0,                       // PLN, opcjonalnie (brak = nieznany, nie 0)
       units: 0,                        // opcjonalnie
-      currency: "PLN", valueOrig: 0,   // opcjonalnie dla walut
+      currency: "PLN",                 // waluta instrumentu bazowego / notowania (ekspozycja); brak = PLN
+      valueOrig: 0,                    // opcjonalnie: wartość w walucie currency
+      assetClass: "akcje" | "obligacje" | "gotowka" | "inne",   // niezależne od category
+      region: "swiat" | "usa" | "europa" | "em" | "polska" | "mieszane",
+      theme: "technologie",            // opcjonalnie
       maturity: "RRRR-MM-DD"           // opcjonalnie, obligacje
-    }]
-  }]
+    }],
+    pension: {                         // opcjonalnie; NIE wchodzi do wartości portfela
+      source: "ZUS", asOfYear: 0,
+      account: 0, subaccount: 0, total: 0,   // PLN
+      retirementAge: 0,
+      forecastKeepWorking: 0, forecastStopNow: 0   // prognozowana emerytura miesięczna brutto, PLN
+    }
+  }],
+  notes: [{ level: "wysokie" | "srednie" | "info", title: "…", text: "…" }]   // opcjonalnie: ryzyka i do rozważenia
 };
 ```
+
+## Widoki dodatkowe
+- Podział aktywów: klasy, regiony, waluty, tematy i koncentracja (przełącznik oszczędności i gotówki działa tak jak w reszcie strony).
+- „Ryzyka i do rozważenia”: tekst z `notes`; to obserwacje, nie porada inwestycyjna.
+- „Emerytura”: prognoza ZUS brutto, osobno od wartości portfela.
+
+## Decyzje z 2026-12-24 (cd.)
+- Źródła dodatkowe: ZUS (eZUS: stan konta, subkonta i prognoza) oraz Nationale-Nederlanden (PPK, OFE).
+- PPK wliczane do portfela. OFE i ZUS tylko w sekcji Emerytura (`pension.ofe` = stan OFE), poza sumą.
+- Właściciel chce podziału aktywów, ryzyk i sugestii do rozważenia (obserwacje, nie porada inwestycyjna).
+- Migawki źródłowe w `portfel-dane/snapshots/`, `make_data.py` składa `data.js`.
 
 ## Otwarte pytania
 - Gdzie na dysku trzymać oba repozytoria na stałe.

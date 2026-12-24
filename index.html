@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'">
+<title>Portfel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<noscript><p>Ta strona wymaga włączonego JavaScriptu.</p></noscript>
+
+<script>
+  window.__dataError = false;
+  window.addEventListener('error', function () { if (!window.__appStarted) window.__dataError = true; });
+</script>
+<!-- Najpierw dane prywatne; przykładowe ładują się tylko, gdy tego pliku nie ma. -->
+<script src="../portfel-dane/data.js" onload="window.__real = true" onerror="window.__real = false"></script>
+<script src="validate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
